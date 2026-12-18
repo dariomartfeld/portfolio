@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dario Martfeld — Websites sob medida para pequenos negócios em Salvador</title>
+  <meta name="description" content="Dario Martfeld, desenvolvedor e web designer em Salvador. Crio sites leves, marcantes e pensados para transformar visitantes em conversas no WhatsApp.">
+  <meta name="theme-color" content="#06070A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306070A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232E5BFF' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23000'/%3E%3C/svg%3E">
+  <!-- Open Graph: descomente e preencha quando o site estiver no ar
+  <meta property="og:url" content="https://SEU-DOMINIO.com.br/">
+  <meta property="og:image" content="https://SEU-DOMINIO.com.br/og.jpg"> (imagem 1200x630)
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Dario Martfeld — Desenvolvedor & Web Designer">
+  <meta property="og:description" content="Crio homepages e sites leves e rápidos, com a sua cara, para você ser encontrado e receber contatos no WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Aplica o tema salvo antes de pintar a página (evita "flash") */
+    document.documentElement.classList.add("js");
+    try { if (localStorage.getItem("tema") === "light") { document.documentElement.setAttribute("data-theme", "light"); } } catch (e) {}
+  </script>
+</head>
+<body>
+
+<!-- barra de progresso de leitura (preenchida pelo script.js) -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- luz suave que segue o cursor pelo site todo (movida pelo script.js) -->
+<div class="luz" id="luz" aria-hidden="true"></div>
+
+<!-- ========== CABEÇALHO ========== -->
+<header class="top">
+  <a class="mono logo" href="#topo" aria-label="Início">DARIO<span class="logo-x dim">&nbsp;/ INDEX</span></a>
+
+  <div class="top-mid">
+    <button class="mono menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">MENU =</button>
+    <span class="mono dim clock" id="clock" aria-hidden="true">SALVADOR --:--:-- BRT</span>
+  </div>
+
+  <div class="top-right">
+    <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 1a6 6 0 0 0 0 12z" fill="currentColor"/></svg>
+    </button>
+    <a class="mono btn btn-sm" data-link="wa" href="#contato">FALAR COMIGO <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+  </div>
+</header>
+
+<!-- Menu em tela cheia -->
+<nav class="menu" id="menu" aria-label="Menu principal" aria-hidden="true">
+  <a href="#servicos">Serviços</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#como-funciona">Como funciona</a>
+  <a href="#duvidas">Dúvidas</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<main id="topo">
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <canvas id="sculpt" aria-label="Buraco negro interativo feito de pontos" role="img"></canvas>
+  <div class="hero-text">
+    <p class="mono dim r1">DARIO MARTFELD · DESENVOLVEDOR &amp; WEB DESIGNER</p>
+    <p class="lead r2">Crio homepages e sites leves e rápidos, com a sua cara, para você ser encontrado e receber contatos no WhatsApp.</p>
+    <h1><span class="ln"><span>Websites</span></span> <span class="ln"><span>sob medida.</span></span></h1>
+  </div>
+  <div class="hero-hint mono dim r4">
+    <span id="hintTxt">MOVA · CLIQUE PARA ESPALHAR</span>
+    <span>ROLAR <i class="rolar">↓</i></span>
+  </div>
+</section>
+
+<!-- ========== SERVIÇOS ========== -->
+<section class="sec" id="servicos">
+  <h2 class="mono dim sec-title reveal">SERVIÇOS</h2>
+  <ol class="rows">
+    <li class="row reveal"><span class="mono dim">01</span><h3>Página vitrine comercial</h3><p>Estrutura pensada para passar confiança: destaca veículos ou imóveis, mostra CRECI ou CNPJ e leva direto ao WhatsApp.</p></li>
+    <li class="row reveal"><span class="mono dim">02</span><h3>Leveza e visual no celular</h3><p>Carrega rápido no 4G, com tipografia legível e layout que se adapta do celular ao monitor.</p></li>
+    <li class="row reveal"><span class="mono dim">03</span><h3>Entrega completa e publicada</h3><p>Domínio no nome do cliente, HTTPS ativo e pré-visualização com título e imagem ajustados para links no WhatsApp.</p></li>
+  </ol>
+</section>
+
+<!-- ========== PROJETOS ========== -->
+<section class="sec" id="projetos">
+  <h2 class="mono dim sec-title reveal">PROJETOS &amp; MODELOS</h2>
+  <div class="cards">
+    <a class="card reveal" data-link="demo-veiculos" href="#">
+      <div class="prev">
+        <div class="p-img"></div>
+        <div class="p-bar w60"></div>
+        <div class="p-chips"><b>Ano</b><b>Km</b><b>Câmbio</b></div>
+        <div class="p-btn mono">WHATSAPP</div>
+      </div>
+      <div class="card-info"><span class="mono dim">MODELO 01</span><h3>Loja de Veículos</h3>
+        <p>Vitrine para seminovos com ficha rápida de ano, km e câmbio e botão direto de contato.</p>
+        <span class="mono badge">Modelo demonstrativo</span></div>
+    </a>
+    <a class="card reveal" data-link="demo-imoveis" href="#">
+      <div class="prev">
+        <div class="p-img p-img2"></div>
+        <div class="p-bar w60"></div>
+        <div class="p-chips"><b>Bairro</b><b>m²</b><b>Quartos</b></div>
+        <div class="p-bar w40"></div>
+        <div class="p-btn mono">AGENDAR VISITA</div>
+      </div>
+      <div class="card-info"><span class="mono dim">MODELO 02</span><h3>Corretor de Imóveis</h3>
+        <p>Vitrine para imóveis com espaço obrigatório para CRECI, bairro, m², quartos e agendamento de visita.</p>
+        <span class="mono badge">Modelo demonstrativo</span></div>
+    </a>
+  </div>
+
+  <div class="lab reveal">
+    <div class="lab-head"><h3 class="mono dim">LABORATÓRIO &amp; CÓDIGO (GITHUB)</h3>
+      <a class="mono link" data-link="gh" href="https://github.com/dariomartfeld">github.com/dariomartfeld ↗</a></div>
+    <a class="lab-row" href="https://github.com/dariomartfeld/sistema-biblioteca-java"><span class="mono">sistema-biblioteca-java</span><span class="dim">Java console com árvore binária, fila e pilha</span></a>
+    <a class="lab-row" href="https://github.com/dariomartfeld/medmap"><span class="mono">medmap</span><span class="dim">Projeto acadêmico voltado à saúde</span></a>
+    <a class="lab-row" href="https://github.com/dariomartfeld/fretai"><span class="mono">fretai</span><span class="dim">Modelagem de banco de dados em equipe</span></a>
+    <p class="dim small">Estudante de TI na UCSal, Salvador. Aberto a vagas de estágio.</p>
+  </div>
+</section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section class="sec" id="como-funciona">
+  <h2 class="mono dim sec-title reveal">COMO FUNCIONA</h2>
+  <ol class="steps">
+    <li class="reveal"><span class="mono dim">01</span><h3>Alinhamento e materiais</h3><p>Você envia logo, fotos, contatos e o que quer destacar.</p></li>
+    <li class="reveal"><span class="mono dim">02</span><h3>Construção e ajustes</h3><p>Entrego uma prévia funcional no navegador, com até 2 rodadas de revisão incluídas.</p></li>
+    <li class="reveal"><span class="mono dim">03</span><h3>No ar</h3><p>Publicação com domínio próprio no seu nome, HTTPS e link pronto para Instagram e WhatsApp.</p></li>
+  </ol>
+</section>
+
+<!-- ========== DÚVIDAS ========== -->
+<section class="sec" id="duvidas">
+  <h2 class="mono dim sec-title reveal">DÚVIDAS RÁPIDAS</h2>
+  <div class="faq reveal">
+    <details><summary>Preciso pagar mensalidade?</summary><p>Não obrigatoriamente. Há apenas o domínio anual, no seu nome, e a hospedagem estática gratuita quando aplicável.</p></details>
+    <details><summary>O domínio fica no meu nome?</summary><p>Sim, sempre no CPF ou CNPJ do cliente.</p></details>
+    <details><summary>Funciona bem para quem vem do Instagram?</summary><p>Sim. A prioridade é o celular e a abertura rápida.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>50% para iniciar, após o envio dos materiais, e 50% na entrega, antes da publicação final.</p></details>
+  </div>
+</section>
+
+<!-- ========== CHAMADA FINAL ========== -->
+<section class="sec final" id="contato">
+  <p class="lead reveal">Quer um site claro, rápido e com a cara do seu negócio?</p>
+  <h2 class="big reveal">Vamos conversar.</h2>
+  <a class="mono btn reveal" data-link="wa" href="#contato">CHAMAR NO WHATSAPP <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+</section>
+</main>
+
+<footer class="foot mono dim">
+  <span>Salvador, BA</span>
+  <a data-link="email" href="#">E-mail</a>
+  <a data-link="ig" href="#">Instagram</a>
+  <a data-link="gh" href="https://github.com/dariomartfeld">GitHub</a>
+  <span>© 2026 Dario Martfeld</span>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
