@@ -5,7 +5,7 @@ const CONFIG = {
   WHATSAPP_NUMERO: "5571983629890",   // DDI + DDD + número, só dígitos
   WHATSAPP_MENSAGEM: "Olá, Dario! Vi seu portfólio e quero um site para o meu negócio.",
   EMAIL_CONTATO: "dariomartfeld2004@gmail.com",
-  INSTAGRAM_URL: "https://www.instagram.com/dariomartfeld/", // TROQUE
+  INSTAGRAM_URL: "https://www.instagram.com/dariomartfeld/",
   GITHUB_URL: "https://github.com/dariomartfeld",
   DEMO_VEICULOS_URL: "#",             // link da demo de veículos, quando existir
   DEMO_IMOVEIS_URL: "#"               // link da demo de imóveis, quando existir
