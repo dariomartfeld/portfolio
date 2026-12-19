@@ -78,7 +78,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
 #sculpt{position:absolute;right:0;top:0;width:68%;height:100%;touch-action:pan-y;cursor:crosshair}
 .hero-text{position:absolute;left:var(--pad);bottom:clamp(48px,9vh,90px);pointer-events:none}
 .hero-text .lead{max-width:34ch;margin:10px 0 20px}
-.hero h1{font-size:clamp(48px,8.6vw,160px);line-height:.92;letter-spacing:-.045em;font-weight:600;margin-left:-.04em} /* compensa o espaço lateral interno da primeira letra para alinhar com o texto acima */
+.hero h1{font-size:clamp(48px,7.2vw,136px);line-height:.92;letter-spacing:-.045em;font-weight:600;margin-left:-.04em} /* compensa o espaço lateral interno da primeira letra para alinhar com o texto acima */
 .hero-text{will-change:transform,opacity}
 /* título: cada linha sobe de dentro de uma máscara */
 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
@@ -153,9 +153,14 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
 .faq details[open]::details-content{block-size:auto}
 
 /* Final / rodapé */
-.final{padding-bottom:clamp(72px,10vw,140px)}
-.final .small{margin-top:28px}
+.final{padding-bottom:0}
 .projetos-intro{margin-top:20px;max-width:60ch}
+/* Sobre mim & código (seção para empresas/recrutadores, depois do contato) */
+.sobre{padding-bottom:clamp(72px,10vw,140px)}
+.sobre-texto{margin-top:24px;max-width:46ch}
+.sobre .lab{margin-top:40px}
+.sobre-contato{margin-top:28px;font-size:15px}
+.sobre-contato .link{color:var(--tx)}
 .big{font-size:clamp(48px,11vw,170px);letter-spacing:-.045em;line-height:.95;margin:18px 0 40px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:22px var(--pad);border-top:1px solid var(--line)}
 .foot a,.link{padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.7,0,.2,1),color .25s}
