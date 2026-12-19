@@ -154,6 +154,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.02em}
 
 /* Final / rodapé */
 .final{padding-bottom:clamp(72px,10vw,140px)}
+.final .small{margin-top:28px}
+.projetos-intro{margin-top:20px;max-width:60ch}
 .big{font-size:clamp(48px,11vw,170px);letter-spacing:-.045em;line-height:.95;margin:18px 0 40px}
 .foot{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding:22px var(--pad);border-top:1px solid var(--line)}
 .foot a,.link{padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.7,0,.2,1),color .25s}
