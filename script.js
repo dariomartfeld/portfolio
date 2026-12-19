@@ -31,6 +31,22 @@ document.querySelectorAll("[data-link]").forEach(function (el) {
   }
 });
 
+/* ---------- E-mail: além de abrir o app de e-mail, copia o endereço ----------
+   (quem usa Gmail no navegador muitas vezes não tem app de e-mail configurado,
+   e aí o link "mailto:" não faz nada; copiando, o clique sempre tem resultado) */
+document.querySelectorAll('[data-link="email"]').forEach(function (el) {
+  const textoOriginal = el.textContent;
+  let timerEmail = 0;
+  el.addEventListener("click", function () {
+    if (!navigator.clipboard) { return; }
+    navigator.clipboard.writeText(CONFIG.EMAIL_CONTATO).then(function () {
+      el.textContent = "E-mail copiado ✓";
+      clearTimeout(timerEmail);
+      timerEmail = setTimeout(function () { el.textContent = textoOriginal; }, 2500);
+    }).catch(function () {});
+  });
+});
+
 /* ---------- Tema claro/escuro (com transição circular) ---------- */
 const root = document.documentElement;
 const reduzirMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
