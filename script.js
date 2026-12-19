@@ -34,16 +34,46 @@ document.querySelectorAll("[data-link]").forEach(function (el) {
 /* ---------- E-mail: além de abrir o app de e-mail, copia o endereço ----------
    (quem usa Gmail no navegador muitas vezes não tem app de e-mail configurado,
    e aí o link "mailto:" não faz nada; copiando, o clique sempre tem resultado) */
+function copiarAntigo(texto) {
+  /* método mais antigo, para navegadores sem a API de área de transferência */
+  const ta = document.createElement("textarea");
+  ta.value = texto;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+function copiarTexto(texto) {
+  /* 1º: método clássico, que copia na hora, ainda dentro do clique */
+  if (copiarAntigo(texto)) { return Promise.resolve(true); }
+  /* 2º: API moderna, com limite de 1s para nunca ficar sem resposta */
+  if (!(navigator.clipboard && window.isSecureContext)) { return Promise.resolve(false); }
+  const tentativa = navigator.clipboard.writeText(texto).then(
+    function () { return true; },
+    function () { return false; }
+  );
+  const limite = new Promise(function (r) { setTimeout(function () { r(false); }, 1000); });
+  return Promise.race([tentativa, limite]);
+}
 document.querySelectorAll('[data-link="email"]').forEach(function (el) {
   const textoOriginal = el.textContent;
   let timerEmail = 0;
-  el.addEventListener("click", function () {
-    if (!navigator.clipboard) { return; }
-    navigator.clipboard.writeText(CONFIG.EMAIL_CONTATO).then(function () {
-      el.textContent = "E-mail copiado ✓";
+  el.addEventListener("click", function (e) {
+    /* copia ANTES de abrir o app de e-mail: se o Windows abrir uma janela,
+       a página perde o foco e o navegador bloqueia a cópia */
+    e.preventDefault();
+    copiarTexto(CONFIG.EMAIL_CONTATO).then(function (ok) {
+      /* se não deu para copiar, mostra o endereço para a pessoa ver/selecionar */
+      el.textContent = ok ? "E-mail copiado ✓" : CONFIG.EMAIL_CONTATO;
       clearTimeout(timerEmail);
-      timerEmail = setTimeout(function () { el.textContent = textoOriginal; }, 2500);
-    }).catch(function () {});
+      timerEmail = setTimeout(function () { el.textContent = textoOriginal; }, ok ? 2500 : 8000);
+      window.location.href = "mailto:" + CONFIG.EMAIL_CONTATO;
+    });
   });
 });
 
