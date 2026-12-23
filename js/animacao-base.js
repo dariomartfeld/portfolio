@@ -1,9 +1,9 @@
 /* =========================================================
    animacao-base.js — peças compartilhadas pelas animações
 
-   Usado pelo buraco negro (js/buraco-negro.js), pelo site de
-   partículas (js/site-particulas.js) e pela transição entre
-   as páginas (js/transicao.js).
+   Usado pelo buraco negro (js/buraco-negro.js), pelo personagem
+   da página de serviços (js/personagem.js) e pela transição
+   entre as páginas (js/transicao.js).
 
    1. Durações da troca de página
    2. Paletas de cor dos pontos

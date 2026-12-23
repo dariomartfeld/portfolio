@@ -2,8 +2,8 @@
 
 Meu site pessoal, com duas páginas:
 
-- **Portfólio** (`index.html`): me apresenta e mostra os sites que construo para negócios reais. Feito principalmente para recrutadores e empresas.
-- **Sites para negócios** (`servicos.html`): para quem quer um site, com serviços, como funciona, dúvidas e o contato indo direto para o WhatsApp.
+- **Portfólio** (`index.html`): me apresenta e mostra os sites que estou construindo para negócios de verdade. Feito principalmente para recrutadores e empresas.
+- **Sites para negócios** (`servicos.html`): para quem quer um site, com serviços, como funciona, quem faz, projetos, preço e o contato indo direto para o WhatsApp.
 
 Feito só com HTML, CSS e JavaScript puros. Não tem framework, build nem dependências para instalar.
 
@@ -18,12 +18,16 @@ js/
   site.js               interface: links, e-mail, tema, relógio, menu, rolagem, efeitos do mouse
   animacao-base.js      peças comuns às animações: paletas, durações e ferramentas dos canvas
   buraco-negro.js       animação do topo do portfólio
-  site-particulas.js    animação do topo da página de serviços
+  personagem.js         animação do topo da página de serviços (meu personagem em pontos)
   transicao.js          troca de página "entrando no buraco negro"
 favicon.ico             ícone da aba do navegador (16, 32 e 48 px): versão simplificada do meu desenho
 apple-touch-icon.png    ícone da tela inicial do celular (180 px): o desenho original
 og.jpg                  imagem do link compartilhado do portfólio (WhatsApp, LinkedIn…), 1200×630
 og-servicos.png         a mesma coisa para a página de serviços
+img/
+  projeto-portfolio.jpg imagem do portfólio no card de projetos da página de serviços
+  dario.jpg             meu desenho, no bloco "Quem faz" da página de serviços
+  personagem.jpg        meu desenho inteiro (400×500), lido ponto a ponto pelo js/personagem.js
 ```
 
 Cada página carrega só os scripts que usa, nesta ordem (cada um usa peças dos anteriores): `config.js`, `site.js`, `animacao-base.js`, a animação da página e `transicao.js`.
@@ -34,23 +38,28 @@ Cada página carrega só os scripts que usa, nesta ordem (cada um usa peças dos
 |-------------|-----------------------------------------------------------------|
 | `#topo`     | Hero com a animação em canvas e o título                        |
 | `#projetos` | Sites para negócios reais + link para a página de serviços      |
-| `#sobre`    | Quem sou, base técnica e como este site foi feito               |
+| `#sobre`    | Minha história, código, ferramentas de edição e este site       |
 | `#contato`  | E-mail, LinkedIn e GitHub                                       |
 
 ### Seções de sites para negócios (`servicos.html`)
 
-| Âncora          | Conteúdo                                   |
-|-----------------|--------------------------------------------|
-| `#servicos`     | Os três serviços oferecidos                |
-| `#projetos`     | Os mesmos projetos do portfólio            |
-| `#como-funciona`| As três etapas do trabalho                 |
-| `#duvidas`      | Perguntas frequentes (`<details>`)         |
-| `#quem-faz`     | Quem faz os sites, com link para o portfólio |
-| `#contato`      | Chamada final para o WhatsApp              |
+| Âncora          | Conteúdo                                                        |
+|-----------------|-----------------------------------------------------------------|
+| `#servicos`     | O que vem no site, numa lista numerada                          |
+| `#como-funciona`| As três etapas do trabalho, ligadas por uma linha               |
+| `#quem-faz`     | Meu desenho, nome e link para o portfólio                       |
+| `#projetos`     | O portfólio como projeto no ar + lista dos que estão em construção |
+| `#duvidas`      | Perguntas frequentes (`<details>`), começando pelo preço        |
+| `#contato`      | Chamada final para o WhatsApp, com o preço inicial              |
+
+O preço ("a partir de R$ 500") aparece em três lugares do `servicos.html`: na pergunta "Quanto custa?", embaixo do botão final e no `priceRange` dos dados estruturados no `<head>`.
 
 ### Quando um projeto for ao ar
 
-Os projetos aparecem nas **duas** páginas. Em cada uma, troque a `<div class="card soon">` do projeto por `<a class="card" href="LINK-DO-SITE" target="_blank" rel="noopener noreferrer">` (e o `</div>` final por `</a>`) e o selo "Em desenvolvimento" / "Em breve" por "Ver site ↗". O comentário acima da seção `#projetos` tem o mesmo passo a passo.
+- **Portfólio:** troque a `<div class="card soon">` do projeto por `<a class="card" href="LINK-DO-SITE" target="_blank" rel="noopener noreferrer">` (e o `</div>` final por `</a>`) e o selo "Em desenvolvimento" por "Ver site ↗".
+- **Página de serviços:** copie o card `projeto-no-ar`, troque a imagem, os textos e o link (com `target="_blank"` e sem o `data-mergulho`) e tire o projeto da lista "Em construção".
+
+O comentário acima da seção `#projetos` de cada página tem o mesmo passo a passo.
 
 ## Como rodar
 
@@ -97,7 +106,8 @@ Links externos (`http...`) passam a abrir em nova aba, com `rel="noopener norefe
 
 - **Tema claro/escuro**: botão no cabeçalho. A escolha fica salva no `localStorage` (chave `tema`) e é aplicada antes da página aparecer, sem piscar.
 - **Animação do hero** (só no portfólio): buraco negro feito de partículas em Canvas 2D, com lente gravitacional. Reage ao mouse e espalha as partículas no clique ou toque. Os parâmetros (raio, disco, quantidade de anéis, proporção de partículas azuis) ficam no início do `js/buraco-negro.js`.
-- **Site de partículas** (só na página de serviços): um site no computador e no celular desenhado com os mesmos pontos do buraco negro. Os pontos saem do centro e montam o desenho, reagem ao mouse e espalham no clique. O desenho fica nas funções `desenharComputador` e `desenharCelular` do `js/site-particulas.js`.
+- **Título na frente do disco** (só no portfólio): quando o disco passa por trás do título, as partículas vão sumindo suavemente perto das letras (máscara com o formato das letras no fim do `js/buraco-negro.js`; o ajuste `SUMICO` controla o tamanho da área). O fim de cada linha do título passa do branco para um azul claro, como se a luz do disco batesse nas letras (classe `titulo-luz` no `style.css`).
+- **Personagem em pontos** (só na página de serviços): o meu desenho (`img/personagem.jpg`) montado com os mesmos pontos do buraco negro. Os pontos saem do centro e montam o desenho, os olhos seguem o mouse e piscam (parado, ele olha para o título), os fones são azuis e soltam ondas de som, e a boca reta do desenho vira um sorriso. No computador ele fica logo depois do texto (a posição é medida pelo fim das linhas); no celular, em cima do título. Espalha no clique ou toque. As posições dos olhos, fones e boca ficam no início do `js/personagem.js`.
 - **Transição entre as páginas** (`js/transicao.js`): links com o atributo `data-mergulho` fazem a tela ser sugada para dentro do buraco negro antes de abrir a outra página, e a página nova se abre em círculo a partir do centro. Ctrl+clique continua abrindo em outra aba, e quem prefere menos movimento troca de página direto.
 - **Seletor Portfólio / Negócios** no cabeçalho (telas a partir de 901px): troca de página com a transição do buraco negro. No celular, o caminho entre as páginas fica no menu, nas faixas "Quer um site assim?" e "Quem faz" e no rodapé.
 - **Botões**: seta numa caixinha própria, brilho que atravessa no hover e um leve efeito "magnético" que segue o cursor (só com mouse e sem movimento reduzido).

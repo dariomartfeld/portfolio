@@ -29,6 +29,7 @@
     "url": "https://dariomartfeld.com.br/servicos.html",
     "image": "https://dariomartfeld.com.br/og-servicos.png",
     "description": "Sites rápidos e fáceis de usar para pequenos negócios, com contato direto pelo WhatsApp.",
+    "priceRange": "A partir de R$ 500",
     "areaServed": { "@type": "City", "name": "Salvador" },
     "address": { "@type": "PostalAddress", "addressLocality": "Salvador", "addressRegion": "BA", "addressCountry": "BR" },
     "founder": { "@type": "Person", "name": "Dario Martfeld", "url": "https://dariomartfeld.com.br/", "sameAs": ["https://www.linkedin.com/in/dario-martfeld/", "https://github.com/dariomartfeld"] }
@@ -56,7 +57,7 @@
     } catch (e) {}
   </script>
 </head>
-<body>
+<body class="pg-servicos">
 
 <!-- barra de progresso de leitura (preenchida pelo js/site.js) -->
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -91,10 +92,10 @@
 <!-- Menu em tela cheia -->
 <nav class="menu" id="menu" aria-label="Menu principal" aria-hidden="true">
   <a href="#servicos">Serviços</a>
-  <a href="#projetos">Projetos</a>
   <a href="#como-funciona">Como funciona</a>
-  <a href="#duvidas">Dúvidas</a>
   <a href="#quem-faz">Quem faz</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#duvidas">Dúvidas</a>
   <a href="#contato">Contato</a>
   <a class="menu-sair" href="index.html" data-mergulho>Portfólio <span aria-hidden="true">↗</span></a>
 </nav>
@@ -103,7 +104,7 @@
 
 <!-- ========== HERO ========== -->
 <section class="hero hero-servicos">
-  <canvas id="site3d" class="escultura" aria-label="Um site no computador e no celular, desenhado com pontos" role="img"></canvas>
+  <canvas id="personagem" class="escultura" aria-label="Desenho do Dario feito com pontos, sorrindo e de fones de ouvido" role="img"></canvas>
   <div class="hero-text">
     <p class="mono dim r1">SITES PARA NEGÓCIOS · SALVADOR</p>
     <h1><span class="ln"><span>Sites pro</span></span> <span class="ln"><span>seu negócio.</span></span></h1>
@@ -123,50 +124,11 @@
 <section class="sec" id="servicos">
   <h2 class="mono dim sec-title reveal">SERVIÇOS</h2>
   <ol class="rows">
-    <li class="row reveal"><span class="mono dim">01</span><h3>Um site com a cara do seu negócio</h3><p>Uma página clara que mostra o que você faz, onde fica e como falar com você. Serve para loja, restaurante, consultório, prestador de serviço…</p></li>
-    <li class="row reveal"><span class="mono dim">02</span><h3>Rápido no celular</h3><p>A maioria dos seus clientes vai abrir pelo celular. O site carrega rápido até no 4G e se ajusta a qualquer tela.</p></li>
-    <li class="row reveal"><span class="mono dim">03</span><h3>Entregue pronto</h3><p>Cuido de tudo: domínio no seu nome, segurança (HTTPS) e o link aparecendo bonito quando você compartilhar.</p></li>
+    <li class="row reveal"><span class="mono dim">01</span><h3>Tudo o que o cliente procura</h3><p>Fotos, o que você oferece, horário, endereço com mapa e link do Instagram, numa página só. Serve para loja, restaurante, salão, consultório, oficina…</p></li>
+    <li class="row reveal"><span class="mono dim">02</span><h3>Feito para o celular</h3><p>A maioria dos clientes chega pelo celular, vindo do Instagram ou do Google. A página abre rápido até no 4G e se ajusta a qualquer tela.</p></li>
+    <li class="row reveal"><span class="mono dim">03</span><h3>WhatsApp em um toque</h3><p>O botão do WhatsApp fica sempre à mão e já abre a conversa com uma mensagem pronta.</p></li>
+    <li class="row reveal"><span class="mono dim">04</span><h3>Entregue pronto, no seu nome</h3><p>Domínio .com.br no seu CPF ou CNPJ, segurança (HTTPS) e o link aparecendo com foto quando você compartilhar.</p></li>
   </ol>
-</section>
-
-<!-- ========== PROJETOS ==========
-     Quando um site for ao ar: troque a <div class="card soon"> por
-     <a class="card" href="LINK-DO-SITE" target="_blank" rel="noopener noreferrer">
-     e o selo "Em breve" por "Ver site ↗". -->
-<section class="sec" id="projetos">
-  <h2 class="mono dim sec-title reveal">PROJETOS</h2>
-  <p class="dim projetos-intro reveal">Sites que estou construindo para negócios reais. Cada um aparece aqui assim que for ao ar.</p>
-  <div class="cards">
-    <div class="card soon reveal">
-      <div class="prev">
-        <div class="p-img"></div>
-        <div class="p-bar w60"></div>
-        <div class="p-chips"><b>Ano</b><b>Km</b><b>Câmbio</b></div>
-        <div class="p-btn mono">WHATSAPP</div>
-      </div>
-      <div class="card-info">
-        <span class="mono dim">PROJETO 01</span>
-        <h3>Revenda de veículos</h3>
-        <p>Vitrine de seminovos com ficha rápida de ano, km e câmbio e botão direto de contato.</p>
-        <span class="mono badge">Em breve</span>
-      </div>
-    </div>
-    <div class="card soon reveal">
-      <div class="prev">
-        <div class="p-img p-img2"></div>
-        <div class="p-bar w60"></div>
-        <div class="p-chips"><b>Bairro</b><b>m²</b><b>Quartos</b></div>
-        <div class="p-bar w40"></div>
-        <div class="p-btn mono">AGENDAR VISITA</div>
-      </div>
-      <div class="card-info">
-        <span class="mono dim">PROJETO 02</span>
-        <h3>Imobiliária</h3>
-        <p>Vitrine de imóveis com CRECI, bairro, m², quartos e agendamento de visita.</p>
-        <span class="mono badge">Em breve</span>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ========== COMO FUNCIONA ========== -->
@@ -179,10 +141,53 @@
   </ol>
 </section>
 
+<!-- ========== QUEM FAZ (leva ao portfólio) ========== -->
+<section class="sec" id="quem-faz">
+  <h2 class="mono dim sec-title reveal">QUEM FAZ</h2>
+  <div class="quem reveal">
+    <img class="quem-foto" src="img/dario.jpg" alt="Desenho do Dario: cabelo cacheado, fone no ouvido e camiseta preta" width="120" height="120" loading="lazy">
+    <div class="quem-txt">
+      <p class="quem-nome">Dario Martfeld</p>
+      <p class="mono dim">Estudante de TI na UCSal · Salvador</p>
+      <p>Eu mesmo faço cada site, da conversa à publicação. Você fala direto comigo pelo WhatsApp, sem intermediário.</p>
+      <a class="mono link" href="index.html" data-mergulho>Conheça meu portfólio →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJETOS ==========
+     Quando o site de um cliente for ao ar: copie o card "projeto-no-ar",
+     troque a imagem, os textos e o link (href="LINK-DO-SITE" target="_blank"
+     rel="noopener noreferrer", sem o data-mergulho) e tire o projeto da
+     lista "Em construção". -->
+<section class="sec" id="projetos">
+  <h2 class="mono dim sec-title reveal">PROJETOS</h2>
+  <div class="projetos-grid">
+    <a class="card projeto-no-ar reveal" href="index.html" data-mergulho>
+      <img class="projeto-img" src="img/projeto-portfolio.jpg" alt="Página inicial do portfólio do Dario: o título Bem-vindo ao meu portfólio ao lado de um buraco negro feito de pontos" width="1200" height="750" loading="lazy">
+      <div class="card-info">
+        <span class="mono dim">NO AR · FEITO POR MIM</span>
+        <h3>Meu portfólio</h3>
+        <p>Feito do zero, do código à publicação, com animação própria e tema claro e escuro. É o mesmo cuidado que vai no seu site.</p>
+        <span class="mono badge badge-link">Ver site →</span>
+      </div>
+    </a>
+    <div class="proximos reveal">
+      <span class="mono dim">EM CONSTRUÇÃO</span>
+      <ul>
+        <li><h3>Revenda de veículos</h3><p>Vitrine de seminovos com ano, km, câmbio e contato direto.</p></li>
+        <li><h3>Imobiliária</h3><p>Imóveis com bairro, m², quartos e agendamento de visita.</p></li>
+      </ul>
+      <p class="mono dim">Cada um entra aqui assim que for ao ar.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ========== DÚVIDAS ========== -->
 <section class="sec" id="duvidas">
   <h2 class="mono dim sec-title reveal">DÚVIDAS RÁPIDAS</h2>
   <div class="faq reveal">
+    <details><summary>Quanto custa?</summary><p>A partir de R$ 500 por um site de uma página. O valor final depende do que você precisa mostrar, e o orçamento é grátis pelo WhatsApp. Fora isso, só o domínio .com.br, que custa cerca de R$ 40 por ano e fica no seu nome.</p></details>
     <details><summary>Serve para o meu tipo de negócio?</summary><p>Sim. Os projetos são só exemplos; monto o site de acordo com o que você precisa mostrar.</p></details>
     <details><summary>Preciso pagar mensalidade?</summary><p>Não obrigatoriamente. Há apenas o domínio anual, no seu nome, e a hospedagem estática gratuita quando aplicável.</p></details>
     <details><summary>O domínio fica no meu nome?</summary><p>Sim, sempre no CPF ou CNPJ do cliente.</p></details>
@@ -191,21 +196,12 @@
   </div>
 </section>
 
-<!-- ========== QUEM FAZ (leva ao portfólio) ========== -->
-<section class="sec" id="quem-faz">
-  <h2 class="mono dim sec-title reveal">QUEM FAZ</h2>
-  <a class="cta-servicos reveal" href="index.html" data-mergulho>
-    <span class="mono dim">PORTFÓLIO</span>
-    <span class="cta-servicos-txt">Sou o Dario, desenvolvedor web e estudante de TI na UCSal, em Salvador. Eu mesmo faço cada site, da conversa à publicação. <b>Conheça meu trabalho</b></span>
-    <span class="cta-servicos-seta" aria-hidden="true">→</span>
-  </a>
-</section>
-
 <!-- ========== CHAMADA FINAL ========== -->
 <section class="sec final" id="contato">
   <p class="lead reveal">Tem um negócio e quer ele na internet?</p>
   <h2 class="big reveal">Vamos conversar.</h2>
   <a class="mono btn reveal" data-link="wa" href="#contato">CHAMAR NO WHATSAPP <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+  <p class="mono dim final-nota reveal">A partir de R$ 500 · orçamento grátis</p>
 </section>
 </main>
 
@@ -213,8 +209,7 @@
   <a href="index.html" data-mergulho>← Portfólio</a>
   <span>Salvador, BA</span>
   <a data-link="ig" href="#">Instagram</a>
-  <a data-link="li" href="https://www.linkedin.com/in/dario-martfeld/">LinkedIn</a>
-  <a data-link="email" href="#">E-mail</a>
+  <a data-link="wa" href="#contato">WhatsApp</a>
   <span>© 2026 Dario Martfeld</span>
 </footer>
 
@@ -222,7 +217,7 @@
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
 <script src="js/animacao-base.js"></script>
-<script src="js/site-particulas.js"></script>
+<script src="js/personagem.js"></script>
 <script src="js/transicao.js"></script>
 </body>
 </html>

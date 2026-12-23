@@ -6,6 +6,8 @@
    - Lente gravitacional (equação da lente pontual) que
      distorce o disco e as estrelas de fundo
    - Reage ao mouse e espalha os pontos no clique ou toque
+   - O disco passa por trás do título: perto das letras, as
+     partículas vão sumindo suavemente
    - Na troca de página, tudo é sugado para dentro do furo
    ========================================================= */
 
@@ -81,6 +83,7 @@
     S = Math.min(W * 0.092, H * 0.23);
     cv.dataset.raio = String(S * RAIO_FURO / dpr); // raio do furo na tela, usado pela transição
     montar();
+    montarMascaraTitulo();
   }
 
   function explodir() {
@@ -197,7 +200,85 @@
       }
     });
     if (!furoFeito) { desenharFuro(); }
+
+    /* 4) O disco passa por trás do título */
+    apagarAtrasDoTitulo();
   }
+
+
+  /* ---------- O disco passa por trás do título ----------
+     Uma máscara com o formato das letras e uma borda esfumada em volta apaga,
+     em cada quadro, o que o canvas desenhou embaixo do título. Assim as
+     partículas vão sumindo quando chegam perto das letras. A máscara só é
+     montada quando o tamanho muda; em cada quadro é um único desenho. */
+  const titulo = document.querySelector(".hero h1");
+  const heroTexto = document.querySelector(".hero-text");
+  const SUMICO = 0.14;   // largura da área em que as partículas vão sumindo, em tamanhos de fonte
+  const mascaraTitulo = document.createElement("canvas");
+  let mascaraFolga = 0;  // quanto a máscara passa do título em cada lado, em px da tela
+
+  function montarMascaraTitulo() {
+    mascaraTitulo.width = 0;
+    if (!titulo) { return; }
+    const t = titulo.getBoundingClientRect();
+    const linhas = titulo.querySelectorAll(".ln > span");
+    if (!t.width || !linhas.length) { return; }
+    const estilo = getComputedStyle(titulo);
+    const fonte = parseFloat(estilo.fontSize);
+    const borda = fonte * SUMICO;
+    mascaraFolga = borda * 2.5;
+    mascaraTitulo.width = Math.ceil((t.width + mascaraFolga * 2) * dpr);
+    mascaraTitulo.height = Math.ceil((t.height + mascaraFolga * 2) * dpr);
+
+    /* as letras são escritas com a mesma fonte do título; a sombra borrada
+       de cada letra é a borda esfumada */
+    const m = mascaraTitulo.getContext("2d");
+    m.font = estilo.fontWeight + " " + (fonte * dpr) + "px " + estilo.fontFamily;
+    if ("letterSpacing" in m) { m.letterSpacing = ((parseFloat(estilo.letterSpacing) || 0) * dpr) + "px"; }
+    m.fillStyle = "#000";
+    m.shadowColor = "#000";
+    const faixa = document.createRange();
+    linhas.forEach(function (span) {
+      const caixa = span.parentElement.getBoundingClientRect(); // a linha (não se mexe na entrada)
+      const bloco = span.getBoundingClientRect();               // o texto pode estar no meio da entrada
+      faixa.selectNodeContents(span);
+      const texto = faixa.getBoundingClientRect();
+      const frase = span.textContent;
+      const medida = m.measureText(frase);
+      if (!medida.width) { return; }
+      const sobe = medida.fontBoundingBoxAscent || fonte * dpr * 0.97; // do topo do texto até a linha de base
+      const x = (texto.left - t.left + mascaraFolga) * dpr;
+      const y = (caixa.top + (texto.top - bloco.top) - t.top + mascaraFolga) * dpr + sobe;
+      const esc = (texto.width * dpr) / medida.width; // acerta pequenas diferenças de largura
+      m.save();
+      m.translate(x, y);
+      m.scale(esc, 1);
+      m.shadowBlur = borda * dpr * 2;    // sumiço largo e suave
+      m.fillText(frase, 0, 0);
+      m.shadowBlur = borda * dpr * 0.7;  // perto das letras, some quase tudo
+      m.fillText(frase, 0, 0);
+      m.restore();
+    });
+  }
+
+  function apagarAtrasDoTitulo() {
+    if (!mascaraTitulo.width) { return; }
+    /* acompanha o texto do topo, que desce e some ao rolar a página */
+    const forca = heroTexto ? parseFloat(heroTexto.style.opacity || "1") : 1;
+    if (forca < 0.02) { return; }
+    const c = cv.getBoundingClientRect(), t = titulo.getBoundingClientRect();
+    const x = Math.round((t.left - c.left - mascaraFolga) * dpr);
+    const y = Math.round((t.top - c.top - mascaraFolga) * dpr);
+    if (x >= W || y >= H || x + mascaraTitulo.width <= 0 || y + mascaraTitulo.height <= 0) { return; }
+    ctx.save();
+    ctx.globalAlpha = forca;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.drawImage(mascaraTitulo, x, y);
+    ctx.restore();
+  }
+
+  /* a largura do título muda quando a fonte termina de carregar */
+  if (document.fonts) { document.fonts.ready.then(montarMascaraTitulo); }
 
   rodarCanvas(cv, redimensionar, desenhar);
 })();

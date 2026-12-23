@@ -47,13 +47,16 @@
     }
   }
 
-  /* centro do efeito: a animação do topo (se estiver na tela) ou o meio da tela */
+  /* centro do efeito: a animação do topo (se estiver na tela) ou o meio da tela.
+     A animação pode dizer onde fica o centro do desenho (data-cx e data-cy, em px);
+     sem isso, vale o meio do canvas */
   function centroDaCena() {
     const cv = document.querySelector("canvas.escultura");
     const vw = window.innerWidth, vh = window.innerHeight;
     if (cv) {
       const r = cv.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const x = r.left + (cv.dataset.cx ? parseFloat(cv.dataset.cx) : r.width / 2);
+      const y = r.top + (cv.dataset.cy ? parseFloat(cv.dataset.cy) : r.height / 2);
       if (y > vh * 0.15 && y < vh * 0.85) {
         return { x: x, y: y, raio: parseFloat(cv.dataset.raio) || 0 };
       }
