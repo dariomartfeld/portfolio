@@ -3,22 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dario Martfeld — Sites pro seu negócio</title>
-  <meta name="description" content="Dario Martfeld, desenvolvedor web em Salvador. Crio sites rápidos e fáceis de usar para o seu negócio aparecer bem na internet e receber contatos pelo WhatsApp.">
+  <title>Dario Martfeld — Desenvolvedor web</title>
+  <meta name="description" content="Portfólio de Dario Martfeld, estudante de TI na UCSal e desenvolvedor web em Salvador. Sites para negócios reais, do código à publicação.">
   <meta name="theme-color" content="#06070A">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2306070A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%232E5BFF' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23000'/%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="canonical" href="https://dariomartfeld.com.br/">
   <!-- Open Graph: preview do link no WhatsApp, LinkedIn, Instagram etc. -->
   <meta property="og:url" content="https://dariomartfeld.com.br/">
-  <meta property="og:image" content="https://dariomartfeld.com.br/og.png">
+  <meta property="og:image" content="https://dariomartfeld.com.br/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dario Martfeld — Sites pro seu negócio. Páginas rápidas e fáceis de usar.">
+  <meta property="og:image:alt" content="Desenho do rosto de Dario Martfeld ao lado do título: Do código ao site no ar.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Dario Martfeld — Sites pro seu negócio">
-  <meta property="og:description" content="Crio sites rápidos e fáceis de usar para o seu negócio aparecer bem na internet e receber contatos pelo WhatsApp.">
+  <meta property="og:title" content="Dario Martfeld — Desenvolvedor web">
+  <meta property="og:description" content="Estudante de TI na UCSal e desenvolvedor web em Salvador. Sites para negócios reais, do código à publicação.">
+  <!-- Dados estruturados: ajudam o Google a entender quem é a pessoa do site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dario Martfeld",
+    "url": "https://dariomartfeld.com.br/",
+    "image": "https://dariomartfeld.com.br/og.jpg",
+    "jobTitle": "Desenvolvedor web",
+    "address": { "@type": "PostalAddress", "addressLocality": "Salvador", "addressRegion": "BA", "addressCountry": "BR" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidade Católica do Salvador (UCSal)" },
+    "knowsAbout": ["HTML", "CSS", "JavaScript", "Java", "SQL", "PostgreSQL", "Git"],
+    "sameAs": ["https://www.linkedin.com/in/dario-martfeld/", "https://github.com/dariomartfeld", "https://www.instagram.com/dariomartfeld/"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,20 +42,39 @@
   <script>
     /* Aplica o tema salvo antes de pintar a página (evita "flash") */
     document.documentElement.classList.add("js");
-    try { if (localStorage.getItem("tema") === "light") { document.documentElement.setAttribute("data-theme", "light"); } } catch (e) {}
+    try {
+      if (localStorage.getItem("tema") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#F4F5F7");
+      }
+    } catch (e) {}
+    /* Veio da outra página pelo "buraco negro": começa no preto e o js/transicao.js abre a tela */
+    try {
+      if (sessionStorage.getItem("mergulho")) {
+        sessionStorage.removeItem("mergulho");
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("chegada", "chegada-pausa"); }
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
 
-<!-- barra de progresso de leitura (preenchida pelo script.js) -->
+<!-- barra de progresso de leitura (preenchida pelo js/site.js) -->
 <div class="progress" id="progress" aria-hidden="true"></div>
 
-<!-- luz suave que segue o cursor pelo site todo (movida pelo script.js) -->
+<!-- luz suave que segue o cursor pelo site todo (movida pelo js/site.js) -->
 <div class="luz" id="luz" aria-hidden="true"></div>
 
 <!-- ========== CABEÇALHO ========== -->
 <header class="top">
-  <a class="mono logo" href="#topo" aria-label="Início">DARIO<span class="logo-x dim">&nbsp;/ INDEX</span></a>
+  <div class="top-left">
+    <a class="mono logo" href="#topo" aria-label="Início">DARIO<span class="logo-x dim">&nbsp;/ INDEX</span></a>
+    <!-- seletor entre as duas páginas (aparece em telas a partir de 901px) -->
+    <nav class="troca mono" aria-label="Trocar de página">
+      <a href="index.html" class="ativo" aria-current="page">Portfólio</a>
+      <a href="servicos.html" data-mergulho>Negócios</a>
+    </nav>
+  </div>
 
   <div class="top-mid">
     <button class="mono menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">MENU =</button>
@@ -50,29 +85,27 @@
     <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro/escuro">
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 1a6 6 0 0 0 0 12z" fill="currentColor"/></svg>
     </button>
-    <a class="mono btn btn-sm" data-link="wa" href="#contato">FALAR COMIGO <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+    <a class="mono btn btn-sm" href="#contato">FALAR COMIGO <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
   </div>
 </header>
 
 <!-- Menu em tela cheia -->
 <nav class="menu" id="menu" aria-label="Menu principal" aria-hidden="true">
-  <a href="#servicos">Serviços</a>
   <a href="#projetos">Projetos</a>
-  <a href="#como-funciona">Como funciona</a>
-  <a href="#duvidas">Dúvidas</a>
-  <a href="#contato">Contato</a>
   <a href="#sobre">Sobre</a>
+  <a href="#contato">Contato</a>
+  <a class="menu-sair" href="servicos.html" data-mergulho>Sites para negócios <span aria-hidden="true">↗</span></a>
 </nav>
 
 <main id="topo">
 
 <!-- ========== HERO ========== -->
 <section class="hero">
-  <canvas id="sculpt" aria-label="Buraco negro interativo feito de pontos" role="img"></canvas>
+  <canvas id="sculpt" class="escultura" aria-label="Buraco negro interativo feito de pontos" role="img"></canvas>
   <div class="hero-text">
     <p class="mono dim r1">DARIO MARTFELD · DESENVOLVEDOR WEB</p>
-    <p class="lead r2">Crio páginas rápidas e fáceis de usar para o seu negócio aparecer bem na internet e receber contatos pelo WhatsApp.</p>
-    <h1><span class="ln"><span>Sites pro</span></span> <span class="ln"><span>seu negócio.</span></span></h1>
+    <p class="lead r2">Estudante de TI na UCSal, em Salvador. Construo sites para negócios reais e cuido de tudo, do código à publicação.</p>
+    <h1><span class="ln"><span>Do código</span></span> <span class="ln"><span>ao site no ar.</span></span></h1>
   </div>
   <div class="hero-hint mono dim r4">
     <span id="hintTxt">MOVA · CLIQUE PARA ESPALHAR</span>
@@ -80,33 +113,29 @@
   </div>
 </section>
 
-<!-- ========== SERVIÇOS ========== -->
-<section class="sec" id="servicos">
-  <h2 class="mono dim sec-title reveal">SERVIÇOS</h2>
-  <ol class="rows">
-    <li class="row reveal"><span class="mono dim">01</span><h3>Um site com a cara do seu negócio</h3><p>Uma página clara que mostra o que você faz, onde fica e como falar com você. Serve para loja, restaurante, consultório, prestador de serviço…</p></li>
-    <li class="row reveal"><span class="mono dim">02</span><h3>Rápido no celular</h3><p>A maioria dos seus clientes vai abrir pelo celular. O site carrega rápido até no 4G e se ajusta a qualquer tela.</p></li>
-    <li class="row reveal"><span class="mono dim">03</span><h3>Entregue pronto</h3><p>Cuido de tudo: domínio no seu nome, segurança (HTTPS) e o link aparecendo bonito quando você compartilhar.</p></li>
-  </ol>
-</section>
-
-<!-- ========== PROJETOS ========== -->
+<!-- ========== PROJETOS ==========
+     Quando um site for ao ar: troque a <div class="card soon"> por
+     <a class="card" href="LINK-DO-SITE" target="_blank" rel="noopener noreferrer">
+     e o selo "Em desenvolvimento" por "Ver site ↗". -->
 <section class="sec" id="projetos">
-  <h2 class="mono dim sec-title reveal">PROJETOS &amp; MODELOS</h2>
-  <p class="dim projetos-intro reveal">Exemplos de estrutura. Cada site é adaptado ao seu tipo de negócio.</p>
+  <h2 class="mono dim sec-title reveal">PROJETOS</h2>
+  <p class="dim projetos-intro reveal">Sites que estou construindo para negócios reais. Cada um entra aqui assim que for ao ar.</p>
   <div class="cards">
-    <a class="card reveal" data-link="demo-veiculos" href="#">
+    <div class="card soon reveal">
       <div class="prev">
         <div class="p-img"></div>
         <div class="p-bar w60"></div>
         <div class="p-chips"><b>Ano</b><b>Km</b><b>Câmbio</b></div>
         <div class="p-btn mono">WHATSAPP</div>
       </div>
-      <div class="card-info"><span class="mono dim">MODELO 01</span><h3>Loja de Veículos</h3>
-        <p>Vitrine para seminovos com ficha rápida de ano, km e câmbio e botão direto de contato.</p>
-        <span class="mono badge">Exemplo</span></div>
-    </a>
-    <a class="card reveal" data-link="demo-imoveis" href="#">
+      <div class="card-info">
+        <span class="mono dim">PROJETO 01</span>
+        <h3>Revenda de veículos</h3>
+        <p>Vitrine de seminovos com ficha rápida de ano, km e câmbio e contato direto pelo WhatsApp.</p>
+        <span class="mono badge">Em desenvolvimento</span>
+      </div>
+    </div>
+    <div class="card soon reveal">
       <div class="prev">
         <div class="p-img p-img2"></div>
         <div class="p-bar w60"></div>
@@ -114,66 +143,71 @@
         <div class="p-bar w40"></div>
         <div class="p-btn mono">AGENDAR VISITA</div>
       </div>
-      <div class="card-info"><span class="mono dim">MODELO 02</span><h3>Corretor de Imóveis</h3>
-        <p>Vitrine para imóveis com espaço obrigatório para CRECI, bairro, m², quartos e agendamento de visita.</p>
-        <span class="mono badge">Exemplo</span></div>
-    </a>
+      <div class="card-info">
+        <span class="mono dim">PROJETO 02</span>
+        <h3>Imobiliária</h3>
+        <p>Vitrine de imóveis com CRECI, bairro, m², quartos e agendamento de visita.</p>
+        <span class="mono badge">Em desenvolvimento</span>
+      </div>
+    </div>
+    <div class="card card-vaga reveal">
+      <span class="mono dim">PROJETO 03</span>
+      <p>Próximo projeto em desenvolvimento.</p>
+    </div>
   </div>
+  <a class="cta-servicos reveal" href="servicos.html" data-mergulho>
+    <span class="mono dim">PARA NEGÓCIOS</span>
+    <span class="cta-servicos-txt">Quer um site assim para o seu negócio? <b>Veja como funciona</b></span>
+    <span class="cta-servicos-seta" aria-hidden="true">→</span>
+  </a>
 </section>
 
-<!-- ========== COMO FUNCIONA ========== -->
-<section class="sec" id="como-funciona">
-  <h2 class="mono dim sec-title reveal">COMO FUNCIONA</h2>
-  <ol class="steps">
-    <li class="reveal"><span class="mono dim">01</span><h3>Conversa</h3><p>Você me conta sobre o seu negócio e me manda logo, fotos e informações.</p></li>
-    <li class="reveal"><span class="mono dim">02</span><h3>Prévia</h3><p>Te mando um link para ver o site no celular e pedir ajustes (2 rodadas incluídas).</p></li>
-    <li class="reveal"><span class="mono dim">03</span><h3>No ar</h3><p>Publico com o seu domínio e te entrego tudo pronto para divulgar.</p></li>
-  </ol>
-</section>
-
-<!-- ========== DÚVIDAS ========== -->
-<section class="sec" id="duvidas">
-  <h2 class="mono dim sec-title reveal">DÚVIDAS RÁPIDAS</h2>
-  <div class="faq reveal">
-    <details><summary>Serve para o meu tipo de negócio?</summary><p>Sim. Os modelos são só exemplos; monto o site de acordo com o que você precisa mostrar.</p></details>
-    <details><summary>Preciso pagar mensalidade?</summary><p>Não obrigatoriamente. Há apenas o domínio anual, no seu nome, e a hospedagem estática gratuita quando aplicável.</p></details>
-    <details><summary>O domínio fica no meu nome?</summary><p>Sim, sempre no CPF ou CNPJ do cliente.</p></details>
-    <details><summary>Funciona bem para quem vem do Instagram?</summary><p>Sim. A prioridade é o celular e a abertura rápida.</p></details>
-    <details><summary>Como funciona o pagamento?</summary><p>50% para iniciar, após o envio dos materiais, e 50% na entrega, antes da publicação final.</p></details>
-  </div>
-</section>
-
-<!-- ========== CHAMADA FINAL ========== -->
-<section class="sec final" id="contato">
-  <p class="lead reveal">Tem um negócio e quer ele na internet?</p>
-  <h2 class="big reveal">Vamos conversar.</h2>
-  <a class="mono btn reveal" data-link="wa" href="#contato">CHAMAR NO WHATSAPP <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
-</section>
-
-<!-- ========== SOBRE MIM & CÓDIGO (para empresas e recrutadores de TI) ========== -->
+<!-- ========== SOBRE ========== -->
 <section class="sec sobre" id="sobre">
-  <h2 class="mono dim sec-title reveal">SOBRE MIM &amp; CÓDIGO</h2>
-  <p class="lead sobre-texto reveal">Estudante de TI na UCSal, em Salvador. Base em Java, SQL e desenvolvimento web.</p>
-  <div class="lab reveal">
-    <div class="lab-head"><h3 class="mono dim">LABORATÓRIO (GITHUB)</h3>
-      <a class="mono link" data-link="gh" href="https://github.com/dariomartfeld">github.com/dariomartfeld ↗</a></div>
-    <a class="lab-row" href="https://github.com/dariomartfeld/sistema-biblioteca-java" target="_blank" rel="noopener noreferrer"><span class="mono">sistema-biblioteca-java</span><span class="dim">Sistema de biblioteca em Java (console) com árvore binária, fila e pilha implementadas do zero</span></a>
-    <a class="lab-row" href="https://github.com/dariomartfeld/medmap" target="_blank" rel="noopener noreferrer"><span class="mono">medmap</span><span class="dim">Projeto acadêmico de software voltado à área da saúde</span></a>
-    <a class="lab-row" href="https://github.com/dariomartfeld/fretai" target="_blank" rel="noopener noreferrer"><span class="mono">fretai</span><span class="dim">Modelagem de banco de dados (conceitual, lógica e física) e implementação em Java com PostgreSQL em equipe</span></a>
+  <h2 class="mono dim sec-title reveal">SOBRE MIM</h2>
+  <div class="sobre-grid">
+    <div>
+      <p class="lead sobre-texto reveal">Sou o Dario, estudante de TI na UCSal, em Salvador. Gosto de transformar uma ideia em algo que as pessoas usam de verdade.</p>
+      <p class="dim sobre-mais reveal">Faço sites para negócios reais e cuido do processo inteiro: conversa com o cliente, código, domínio e publicação. Estou procurando um <b>estágio em desenvolvimento</b>.</p>
+    </div>
+    <div class="reveal">
+      <h3 class="mono dim sobre-sub">BASE</h3>
+      <ul class="chips">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Java</li><li>SQL</li><li>PostgreSQL</li><li>Git</li>
+      </ul>
+      <h3 class="mono dim sobre-sub">ESTE SITE</h3>
+      <p class="dim sobre-site">Feito à mão, sem framework. A animação do topo é um buraco negro em Canvas 2D com lente gravitacional, e o site respeita quem prefere menos movimento.</p>
+    </div>
   </div>
-  <p class="dim sobre-contato reveal">Empresas e recrutadores: <a class="link" data-link="email" href="#">e-mail</a> · <a class="link" data-link="gh" href="https://github.com/dariomartfeld">GitHub</a></p>
+</section>
+
+<!-- ========== CONTATO ========== -->
+<section class="sec final" id="contato">
+  <p class="lead reveal">Procurando estágio em desenvolvimento.</p>
+  <h2 class="big reveal">Vamos conversar.</h2>
+  <div class="final-acoes reveal">
+    <a class="mono btn" data-link="email" href="#"><span data-email-txt>E-MAIL</span> <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+    <a class="mono btn btn-ghost" data-link="li" href="https://www.linkedin.com/in/dario-martfeld/">LINKEDIN <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+    <a class="mono btn btn-ghost" data-link="gh" href="https://github.com/dariomartfeld">GITHUB <span class="arr" aria-hidden="true"><i>↗</i><i>↗</i></span></a>
+  </div>
 </section>
 </main>
 
 <footer class="foot mono dim">
   <span>Salvador, BA</span>
   <a data-link="email" href="#">E-mail</a>
-  <a data-link="ig" href="#">Instagram</a>
+  <a data-link="li" href="https://www.linkedin.com/in/dario-martfeld/">LinkedIn</a>
   <a data-link="gh" href="https://github.com/dariomartfeld">GitHub</a>
+  <a data-link="ig" href="#">Instagram</a>
+  <a href="servicos.html" data-mergulho>Sites para negócios</a>
   <span>© 2026 Dario Martfeld</span>
 </footer>
 
-
-<script src="script.js"></script>
+<!-- scripts (a ordem importa: cada um usa peças dos anteriores) -->
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+<script src="js/animacao-base.js"></script>
+<script src="js/buraco-negro.js"></script>
+<script src="js/transicao.js"></script>
 </body>
 </html>
