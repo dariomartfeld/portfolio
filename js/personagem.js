@@ -158,7 +158,12 @@
       Array.prototype.forEach.call(r.getClientRects(), function (q) { dir = Math.max(dir, q.right); });
     }
     const textoDir = (dir - cr.left) * dpr;
-    const CABELO = 52;                                              // onde o cabelo começa na prancheta
+    const CABELO = 52, BORDA_DIR = 370;                             // onde o desenho começa e termina na prancheta
+    /* em telas mais estreitas (ou altas) ele diminui para caber entre o texto e a borda */
+    const livre = W * 0.97 - (textoDir + W * 0.03);
+    E = Math.min(E, livre / (BORDA_DIR - CABELO));
+    D = 480 * E;
+    cy = by1 - BH * E / 2;
     const perto = textoDir + W * 0.03 + (BW / 2 - CABELO) * E;      // encostado no texto
     const meio = textoDir + (W - textoDir) / 2;                     // no meio do espaço livre
     /* fica perto do texto, mas anda um pouco para o meio em telas largas */
